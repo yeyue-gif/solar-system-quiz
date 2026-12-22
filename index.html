@@ -82,23 +82,25 @@
 <body class="relative antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
     <!-- 背景星空 -->
     <div class="stars-bg"></div>
-<!-- 開場輸入小組隊名彈窗 -->
-<div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
-    <div class="w-full max-w-md bg-slate-900 border-2 border-cyan-500/50 rounded-3xl p-6 sm:p-8 text-center card-glow-cyan animate-fade-in">
-        <div class="text-5xl mb-3">🚀</div>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">歡迎來到宇宙快遞員！</h2>
-        <p class="text-slate-300 text-sm sm:text-base mb-6">
-            請先輸入你們的<strong class="text-cyan-300">小組隊名</strong>，準備好就出發挑戰三大關卡吧！
-        </p>
-        <input type="text" id="start-group-input" placeholder="例如：火星探險隊" maxlength="12"
-               onkeydown="if(event.key==='Enter') startGame()"
-               class="w-full bg-slate-800 border-2 border-cyan-500/50 rounded-xl px-4 py-3 text-center text-white text-lg font-bold placeholder-slate-500 focus:outline-none focus:border-cyan-300 mb-4">
-        <button onclick="startGame()"
-                class="w-full py-3.5 rounded-xl font-black text-lg bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 transition-all shadow-lg">
-            🚀 開始挑戰
-        </button>
+
+    <!-- 開場輸入小組隊名彈窗 -->
+    <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
+        <div class="w-full max-w-md bg-slate-900 border-2 border-cyan-500/50 rounded-3xl p-6 sm:p-8 text-center card-glow-cyan animate-fade-in">
+            <div class="text-5xl mb-3">🚀</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">歡迎來到宇宙快遞員！</h2>
+            <p class="text-slate-300 text-sm sm:text-base mb-6">
+                請先輸入你們的<strong class="text-cyan-300">小組隊名</strong>，準備好就出發挑戰三大關卡吧！
+            </p>
+            <input type="text" id="start-group-input" placeholder="例如：火星探險隊" maxlength="12"
+                   onkeydown="if(event.key==='Enter') startGame()"
+                   class="w-full bg-slate-800 border-2 border-cyan-500/50 rounded-xl px-4 py-3 text-center text-white text-lg font-bold placeholder-slate-500 focus:outline-none focus:border-cyan-300 mb-4">
+            <button onclick="startGame()"
+                    class="w-full py-3.5 rounded-xl font-black text-lg bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 transition-all shadow-lg">
+                🚀 開始挑戰
+            </button>
+        </div>
     </div>
-</div>
+
     <!-- 主容器 -->
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         
@@ -111,7 +113,7 @@
                 宇宙快遞員：太陽系八大行星互動測驗挑戰
             </h1>
             <p class="text-slate-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
-                透過三大關卡測驗，挑戰行星特色、離地球遠近與「類地／類木行星」分類！
+                透過三大關卡測驗，挑戰行星特色、離太陽遠近與「類地／類木行星」分類！
             </p>
         </header>
 
@@ -125,15 +127,16 @@
 
         <!-- 儀表板：分數、進度條與關卡切換標籤 -->
         <section class="bg-slate-900/85 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 sm:p-5 mb-6 card-glow-cyan">
-<!-- 選擇小組 -->
-<div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-800">
-    <div class="flex items-center gap-2.5">
-        <label for="group-name" class="text-sm sm:text-base font-bold text-cyan-300">👥 目前作答組別：</label>
-       <input type="text" id="group-name" placeholder="例如：火星探險隊" maxlength="12"
-               class="bg-slate-800 border border-cyan-500/50 rounded-xl px-3.5 py-2 text-white font-bold placeholder-slate-500 focus:outline-none focus:border-cyan-300 w-48 sm:w-56">
-    </div>
-    <span class="text-xs sm:text-sm text-slate-400">完成關卡後，請到「總結成績單」送出成績上排行榜！</span>
-</div>
+            <!-- 選擇小組 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <label for="group-name" class="text-sm sm:text-base font-bold text-cyan-300">👥 目前作答組別：</label>
+                    <input type="text" id="group-name" placeholder="例如：火星探險隊" maxlength="12"
+                           class="bg-slate-800 border border-cyan-500/50 rounded-xl px-3.5 py-2 text-white font-bold placeholder-slate-500 focus:outline-none focus:border-cyan-300 w-48 sm:w-56">
+                </div>
+                <span class="text-xs sm:text-sm text-slate-400">完成關卡後，請到「總結成績單」送出成績上排行榜！</span>
+            </div>
+
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                 <!-- 目前總分 -->
                 <div class="flex items-center gap-3">
@@ -170,7 +173,7 @@
                 </button>
                 <button onclick="switchTab(2)" id="tab-2" class="tab-btn px-3 py-3 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white">
                     <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-300 text-xs flex items-center justify-center font-black">2</span>
-                    <span>離地球遠近</span>
+                    <span>離太陽遠近</span>
                     <span id="badge-2" class="hidden text-xs px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-300">✓</span>
                 </button>
                 <button onclick="switchTab(3)" id="tab-3" class="tab-btn px-3 py-3 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white">
@@ -232,48 +235,48 @@
                             🔄 重新挑戰本關
                         </button>
                         <button onclick="switchTab(2)" class="px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 transition-all shadow-lg">
-                            前往關卡 2：離地球遠近 ➜
+                            前往關卡 2：離太陽遠近 ➜
                         </button>
                     </div>
                 </div>
             </div>
         </main>
 
-        <!-- ==================== 關卡 2：誰離地球最近？ ==================== -->
+        <!-- ==================== 關卡 2：誰在正確的軌道上？（以太陽為中心） ==================== -->
         <main id="stage-2" class="stage-panel hidden animate-fade-in">
             <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 sm:p-7 card-glow-gold">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-800">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-950/60 border border-amber-500/30 px-2.5 py-1 rounded-md">關卡 2・最高 35 分</span>
-                        <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">誰離地球最近？（排序互動測驗）</h2>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">誰在正確的軌道上？（排序互動測驗）</h2>
                     </div>
                     <span id="s2-score-pill" class="text-sm sm:text-base font-bold text-emerald-300 bg-emerald-950/50 px-3.5 py-1.5 rounded-lg border border-emerald-500/30">得分：0 / 35</span>
                 </div>
 
                 <p class="text-slate-300 text-base sm:text-lg mb-4 leading-relaxed">
-                    請以 <strong class="text-cyan-300">「地球」</strong> 為中心，將其餘 7 顆行星依 <strong class="text-amber-300">「平均軌道距離離地球由近到遠」</strong> 依序點擊（或拖曳）放入 <strong>1～7 號格子</strong> 中！<span class="text-slate-400 text-sm">（提示：點擊已放入的卡片可退回重排）</span>
+                    請以 <strong class="text-amber-300">「太陽」</strong> 為中心，將八大行星依 <strong class="text-cyan-300">「距離太陽由近到遠」</strong> 依序點擊（或拖曳）放入 <strong>第 1～8 號軌道</strong> 中！<span class="text-slate-400 text-sm">（提示：點擊已放入的卡片可退回重排）</span>
                 </p>
 
                 <!-- 提示區 -->
                 <div id="s2-hint-box" class="hidden mb-5 rounded-xl bg-cyan-950/40 border border-cyan-500/40 p-4 text-cyan-200 text-sm sm:text-base leading-relaxed animate-fade-in">
                     <strong>🔍 小提示：</strong>
-                    地球的「左右鄰居」最靠近地球（<strong>金星</strong>在地球內側軌道、<strong>火星</strong>在地球外側軌道，<strong>水星</strong>在更內側）；教師手冊也特別指出<strong>金星</strong>是平均距離地球最近的行星喔！接著外圍由近到遠就是 <strong>木星 → 土星 → 天王星 → 海王星</strong>。
+                    還記得我們的記憶口訣嗎？「<strong>水、金、地、火，木、土、天、海</strong>」！前 4 顆是離太陽較近的類地行星，後 4 顆是離太陽較遠的類木行星喔！
                 </div>
 
                 <!-- 排列軌道視覺區 -->
                 <div class="mb-6 bg-slate-950/60 border border-slate-800 rounded-2xl p-4 sm:p-5 overflow-x-auto">
-                    <div class="flex items-center gap-2 sm:gap-3 min-w-[740px]">
-                        <!-- 地球起點 -->
-                        <div class="shrink-0 w-24 sm:w-28 rounded-xl bg-cyan-950/50 border-2 border-cyan-400 p-2.5 text-center card-glow-cyan">
-                            <div class="text-[11px] font-black text-cyan-300 mb-1">中心起點</div>
-                            <div id="s2-earth-icon" class="w-12 h-12 mx-auto mb-1"></div>
-                            <div class="font-bold text-white text-sm">地球</div>
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-[820px]">
+                        <!-- 太陽起點 -->
+                        <div class="shrink-0 w-24 sm:w-28 rounded-xl bg-amber-950/50 border-2 border-amber-400 p-2.5 text-center card-glow-gold">
+                            <div class="text-[11px] font-black text-amber-300 mb-1">中心恆星</div>
+                            <div id="s2-sun-icon" class="w-12 h-12 mx-auto mb-1"></div>
+                            <div class="font-bold text-white text-sm">太陽</div>
                         </div>
 
                         <div class="text-slate-500 font-black text-lg">➔</div>
 
-                        <!-- 1～7 號放置格 -->
-                        <div id="s2-slots" class="flex-1 grid grid-cols-7 gap-2">
+                        <!-- 1～8 號放置格 -->
+                        <div id="s2-slots" class="flex-1 grid grid-cols-8 gap-2">
                             <!-- 由 JS 動態渲染 -->
                         </div>
                     </div>
@@ -282,7 +285,7 @@
                 <!-- 待選行星池 -->
                 <div class="mb-6">
                     <div class="text-sm font-bold text-slate-400 mb-2.5">待排列行星（點擊即可依序填入下一個空格，也可拖曳）：</div>
-                    <div id="s2-pool" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5 min-h-[110px] p-3 rounded-xl bg-slate-800/40 border border-dashed border-slate-700">
+                    <div id="s2-pool" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2.5 min-h-[110px] p-3 rounded-xl bg-slate-800/40 border border-dashed border-slate-700">
                         <!-- 由 JS 動態渲染 -->
                     </div>
                 </div>
@@ -424,7 +427,7 @@
                         </div>
                     </div>
                     <div class="bg-slate-800/80 border border-amber-500/30 rounded-xl p-4">
-                        <div class="text-xs text-amber-300 font-bold mb-1">關卡 2：離地球遠近</div>
+                        <div class="text-xs text-amber-300 font-bold mb-1">關卡 2：離太陽遠近</div>
                         <div class="flex items-baseline justify-between">
                             <span id="sum-s2" class="text-2xl font-black text-white tabular-nums">0 / 35</span>
                             <span id="sum-s2-status" class="text-xs px-2 py-0.5 rounded bg-slate-700 text-slate-300">未完成</span>
@@ -440,28 +443,28 @@
                 </div>
 
                 <!-- 動作按鈕 -->
-<div class="flex flex-wrap justify-center gap-3 mb-8">
-    <button onclick="submitToSheet()" id="submit-btn" class="px-6 py-3.5 rounded-xl font-bold text-base bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-all shadow-lg">
-        📤 送出小組成績上排行榜
-    </button>
-    <button onclick="loadLeaderboard()" class="px-6 py-3.5 rounded-xl font-bold text-base bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all shadow-lg">
-        🔄 更新即時排行榜
-    </button>
-    <button onclick="resetAllQuizzes()" class="px-6 py-3.5 rounded-xl font-bold text-base bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all">
-        🔁 再挑戰一次（重置）
-    </button>
-</div>
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button onclick="submitToSheet()" id="submit-btn" class="px-6 py-3.5 rounded-xl font-bold text-base bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-all shadow-lg">
+                        📤 送出小組成績上排行榜
+                    </button>
+                    <button onclick="loadLeaderboard()" class="px-6 py-3.5 rounded-xl font-bold text-base bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all shadow-lg">
+                        🔄 更新即時排行榜
+                    </button>
+                    <button onclick="resetAllQuizzes()" class="px-6 py-3.5 rounded-xl font-bold text-base bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all">
+                        🔁 再挑戰一次（重置）
+                    </button>
+                </div>
 
-<!-- 即時排行榜區塊 -->
-<div class="max-w-2xl mx-auto text-left bg-slate-950/60 border border-slate-800 rounded-2xl p-5">
-    <h3 class="text-lg font-black text-amber-300 mb-3 flex items-center gap-2">
-        <span>🏆</span> 全班即時排行榜
-    </h3>
-<div id="leaderboard-list" class="space-y-2 text-sm text-slate-400">
-        點擊上方「更新即時排行榜」載入最新排名。
-    </div>
-</div>
-            </div>   <!-- ★ 補上這一行 -->
+                <!-- 即時排行榜區塊 -->
+                <div class="max-w-2xl mx-auto text-left bg-slate-950/60 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="text-lg font-black text-amber-300 mb-3 flex items-center gap-2">
+                        <span>🏆</span> 全班即時排行榜
+                    </h3>
+                    <div id="leaderboard-list" class="space-y-2 text-sm text-slate-400">
+                        點擊上方「更新即時排行榜」載入最新排名。
+                    </div>
+                </div>
+            </div>
         </main>
 
         <!-- 頁尾 -->
@@ -474,7 +477,7 @@
         // ==================== 行星資料庫與 SVG 圖示 ====================
         const PLANETS = {
             mercury: { id: 'mercury', name: '水星', orderSun: 1, type: 'terrestrial', desc: '八大行星中體積最小且距離太陽最近。' },
-            venus:   { id: 'venus',   name: '金星', orderSun: 2, type: 'terrestrial', desc: '八大行星中最熱，表面溫度可達 480℃，也是平均離地球最近的行星。' },
+            venus:   { id: 'venus',   name: '金星', orderSun: 2, type: 'terrestrial', desc: '八大行星中最熱，表面溫度可達 480℃。' },
             earth:   { id: 'earth',   name: '地球', orderSun: 3, type: 'terrestrial', desc: '目前人類已知唯一擁有生命的行星。' },
             mars:    { id: 'mars',    name: '火星', orderSun: 4, type: 'terrestrial', desc: '表面看起來是橘紅色的，有固態岩石表面。' },
             jupiter: { id: 'jupiter', name: '木星', orderSun: 5, type: 'jovian',      desc: '八大行星中體積最大，身上有不同顏色的條紋。' },
@@ -485,9 +488,14 @@
 
         const ALL_PLANET_IDS = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 
-        // 繪製各行星精緻 SVG 圖示
+        // 繪製各天體精緻 SVG 圖示
         function getPlanetSVG(id, sizeClass = 'w-14 h-14') {
             const svgs = {
+                sun: `
+                    <svg viewBox="0 0 80 80" class="${sizeClass} mx-auto drop-shadow-md">
+                        <defs><radialGradient id="g-sun" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ea580c"/></radialGradient></defs>
+                        <circle cx="40" cy="40" r="28" fill="url(#g-sun)"/>
+                    </svg>`,
                 mercury: `
                     <svg viewBox="0 0 80 80" class="${sizeClass} mx-auto drop-shadow-md">
                         <defs><radialGradient id="g-mer" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></radialGradient></defs>
@@ -564,22 +572,22 @@
             completed: { s1: false, s2: false, s3: false }
         };
 
-// ★ 請把單引號裡面換成你部署 Google Apps Script 拿到的網址（.../exec）
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwBJSfC2c4936aE5r5EMSUVVz9kXkoO3jniPXHMbOJnGUdQc7q830ilRxS7tY9ClLsD/exec';
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbwBJSfC2c4936aE5r5EMSUVVz9kXkoO3jniPXHMbOJnGUdQc7q830ilRxS7tY9ClLsD/exec';
 
-// 紀錄各關錯題明細（送出給老師後端試算表看）
-let wrongLog = { s1: [], s2: [], s3: [] };
-function startGame() {
-    const name = document.getElementById('start-group-input').value.trim();
-    if (!name) {
-        alert('⚠️ 請先輸入你們的小組隊名喔！');
-        document.getElementById('start-group-input').focus();
-        return;
-    }
-    // 同步寫入儀表板的隊名輸入框，並關閉開場彈窗
-    document.getElementById('group-name').value = name;
-    document.getElementById('welcome-modal').classList.add('hidden');
-}
+        // 紀錄各關錯題明細（送出給老師後端試算表看）
+        let wrongLog = { s1: [], s2: [], s3: [] };
+
+        function startGame() {
+            const name = document.getElementById('start-group-input').value.trim();
+            if (!name) {
+                alert('⚠️ 請先輸入你們的小組隊名喔！');
+                document.getElementById('start-group-input').focus();
+                return;
+            }
+            document.getElementById('group-name').value = name;
+            document.getElementById('welcome-modal').classList.add('hidden');
+        }
+
         // 切換分頁標籤
         function switchTab(tabNum) {
             state.currentTab = tabNum;
@@ -683,7 +691,7 @@ function startGame() {
                 state.scores.s1 = s1CorrectCount * 5;
                 fb.className = 'mb-6 rounded-xl p-4 sm:p-5 border border-emerald-400/50 bg-emerald-950/50 text-emerald-100 text-base sm:text-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in';
                 fbContent.innerHTML = `<strong class="text-emerald-300">✅ 答對了！+5 分</strong><br>${q.explain}`;
-           } else {
+            } else {
                 fb.className = 'mb-6 rounded-xl p-4 sm:p-5 border border-rose-500/50 bg-rose-950/50 text-rose-100 text-base sm:text-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in';
                 fbContent.innerHTML = `<strong class="text-rose-300">❌ 再接再厲！正確答案是「${PLANETS[q.answer].name}」</strong><br>${q.explain}`;
                 wrongLog.s1.push(`第${s1Index + 1}題(選${PLANETS[selectedId].name}/正解${PLANETS[q.answer].name})`);
@@ -709,23 +717,23 @@ function startGame() {
         function resetStage1() {
             s1Index = 0;
             s1CorrectCount = 0;
-wrongLog.s1 = [];
+            wrongLog.s1 = [];
             state.scores.s1 = 0;
             state.completed.s1 = false;
             updateHeaderStats();
             renderStage1Question();
         }
 
-        // ==================== 關卡 2：誰離地球最近？（7 格，每格 5 分，滿分 35） ====================
-        const S2_CORRECT_ORDER = ['venus', 'mars', 'mercury', 'jupiter', 'saturn', 'uranus', 'neptune'];
-        let s2Slots = Array(7).fill(null);
+        // ==================== 關卡 2：誰在正確的軌道上？（8 格，全對 35 分） ====================
+        const S2_CORRECT_ORDER = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+        let s2Slots = Array(8).fill(null);
         let s2Checked = false;
         let s2DraggedId = null;
 
         function renderStage2() {
-            document.getElementById('s2-earth-icon').innerHTML = getPlanetSVG('earth', 'w-12 h-12');
+            document.getElementById('s2-sun-icon').innerHTML = getPlanetSVG('sun', 'w-12 h-12');
 
-            // 渲染 1～7 號格子
+            // 渲染 1～8 號軌道格子
             const slotsEl = document.getElementById('s2-slots');
             slotsEl.innerHTML = s2Slots.map((pid, idx) => {
                 let borderStyle = 'border-dashed border-slate-600 bg-slate-900/70';
@@ -759,10 +767,9 @@ wrongLog.s1 = [];
             const poolEl = document.getElementById('s2-pool');
             const remaining = S2_CORRECT_ORDER.filter(id => !s2Slots.includes(id));
             if (remaining.length === 0) {
-                poolEl.innerHTML = `<div class="col-span-full flex items-center justify-center text-slate-400 text-sm py-4">7 顆行星都已放入格子，請按右下角「檢查答案」！</div>`;
+                poolEl.innerHTML = `<div class="col-span-full flex items-center justify-center text-slate-400 text-sm py-4">8 顆行星都已放入軌道，請按右下角「檢查答案」！</div>`;
             } else {
-                // 保持一個固定打亂順序呈現（避免每次點擊就跳動）
-                const displayOrder = ['jupiter', 'mars', 'uranus', 'mercury', 'neptune', 'saturn', 'venus'];
+                const displayOrder = ['jupiter', 'earth', 'mars', 'uranus', 'mercury', 'neptune', 'saturn', 'venus'];
                 poolEl.innerHTML = displayOrder.filter(id => remaining.includes(id)).map(id => `
                     <button draggable="true" ondragstart="s2DraggedId='${id}'" onclick="placeStage2Auto('${id}')"
                             class="planet-card rounded-xl bg-slate-800 border border-slate-600 hover:border-amber-400 p-2.5 text-center cursor-pointer">
@@ -811,47 +818,49 @@ wrongLog.s1 = [];
             const fb = document.getElementById('s2-feedback');
             if (s2Slots.includes(null)) {
                 fb.className = 'mt-5 rounded-xl p-4 border border-amber-500/50 bg-amber-950/40 text-amber-200 animate-fade-in';
-                fb.innerHTML = '⚠️ 還有空格還沒放入行星喔！請先把 7 顆行星都排進格子再檢查。';
+                fb.innerHTML = '⚠️ 還有軌道是空的喔！請先把 8 顆行星都排進格子再檢查。';
                 fb.classList.remove('hidden');
                 return;
             }
             s2Checked = true;
             let correctCount = 0;
+            wrongLog.s2 = [];
             s2Slots.forEach((pid, idx) => {
-                if (pid === S2_CORRECT_ORDER[idx]) correctCount++;
+                if (pid === S2_CORRECT_ORDER[idx]) {
+                    correctCount++;
+                } else {
+                    wrongLog.s2.push(`第${idx + 1}軌(排${PLANETS[pid].name}/正解${PLANETS[S2_CORRECT_ORDER[idx]].name})`);
+                }
             });
-wrongLog.s2 = [];
-s2Slots.forEach((pid, idx) => {
-    if (pid !== S2_CORRECT_ORDER[idx]) {
-        wrongLog.s2.push(`第${idx + 1}格(排${PLANETS[pid].name}/正解${PLANETS[S2_CORRECT_ORDER[idx]].name})`);
-    }
-});
-            state.scores.s2 = correctCount * 5;
+
+            // 8 顆全對 35 分，否則按比例四捨五入
+            state.scores.s2 = (correctCount === 8) ? 35 : Math.round((correctCount / 8) * 35);
             state.completed.s2 = true;
             updateHeaderStats();
             renderStage2();
 
-           if (correctCount === 7) {
+            if (correctCount === 8) {
                 fb.className = 'mt-5 rounded-xl p-4 sm:p-5 border border-emerald-400/50 bg-emerald-950/50 text-emerald-100 animate-fade-in flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-                fb.innerHTML = `<div><strong class="text-emerald-300">🎉 全部排列正確！獲得滿分 35 分！</strong><br>地球的鄰居組：<strong>金星 → 火星 → 水星</strong>（金星平均離地球最近）；外圍遠方組：<strong>木星 → 土星 → 天王星 → 海王星</strong>。</div>
+                fb.innerHTML = `<div><strong class="text-emerald-300">🎉 全部排列正確！獲得滿分 35 分！</strong><br>口訣：<strong>水金地火，木土天海</strong>！你已經熟記太陽系八大行星由近到遠的順序了。</div>
                 <div class="flex flex-wrap gap-2 shrink-0">
                     <button onclick="resetStage2()" class="px-4 py-2.5 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all">🔄 重新排列</button>
                     <button onclick="switchTab(3)" class="px-5 py-2.5 rounded-xl font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-all">前往關卡 3 ➜</button>
                 </div>`;
             } else {
                 fb.className = 'mt-5 rounded-xl p-4 sm:p-5 border border-amber-400/50 bg-amber-950/40 text-amber-100 animate-fade-in flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-                fb.innerHTML = `<div><strong class="text-amber-300">目前答對 ${correctCount} / 7 格（得分：${state.scores.s2} 分）</strong><br>紅色標記的格子可以點擊退回重新調整！<br>💡 正確順序：<strong>金星 → 火星 → 水星 → 木星 → 土星 → 天王星 → 海王星</strong>。</div>
+                fb.innerHTML = `<div><strong class="text-amber-300">目前答對 ${correctCount} / 8 顆（得分：${state.scores.s2} / 35 分）</strong><br>紅色標記的格子可以點擊退回重新調整！<br>💡 正確順序：<strong>水星 → 金星 → 地球 → 火星 → 木星 → 土星 → 天王星 → 海王星</strong>。</div>
                 <div class="flex flex-wrap gap-2 shrink-0">
                     <button onclick="resetStage2()" class="px-4 py-2.5 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all">🔄 重新排列</button>
                     <button onclick="switchTab(3)" class="px-5 py-2.5 rounded-xl font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-all">前往關卡 3 ➜</button>
                 </div>`;
             }
-fb.classList.remove('hidden');
+            fb.classList.remove('hidden');
         }
+
         function resetStage2() {
-            s2Slots = Array(7).fill(null);
+            s2Slots = Array(8).fill(null);
             s2Checked = false;
-wrongLog.s2 = [];
+            wrongLog.s2 = [];
             state.scores.s2 = 0;
             state.completed.s2 = false;
             document.getElementById('s2-feedback').classList.add('hidden');
@@ -889,7 +898,7 @@ wrongLog.s2 = [];
                         }
                     }
                     return `
-                        <button onclick="event.stopPropagation(); removeStage3('${zone}', '${id}')"
+                        <button onclick="event.stopPropagation(); removeStage3('${zone}','${id}')"
                                 class="flex items-center gap-2 rounded-xl border-2 ${style} p-2 text-left hover:brightness-110 transition-all cursor-pointer">
                             ${getPlanetSVG(id, 'w-10 h-10 shrink-0')}
                             <div class="font-bold text-white text-sm flex items-center">${PLANETS[id].name}${mark}</div>
@@ -965,13 +974,13 @@ wrongLog.s2 = [];
 
             // 8 顆全對給 30 分，否則按比例四捨五入
             state.scores.s3 = (correctCount === 8) ? 30 : Math.round((correctCount / 8) * 30);
-wrongLog.s3 = [];
-s3Assign.terrestrial.forEach(id => {
-    if (PLANETS[id].type !== 'terrestrial') wrongLog.s3.push(`${PLANETS[id].name}(誤放類地)`);
-});
-s3Assign.jovian.forEach(id => {
-    if (PLANETS[id].type !== 'jovian') wrongLog.s3.push(`${PLANETS[id].name}(誤放類木)`);
-});
+            wrongLog.s3 = [];
+            s3Assign.terrestrial.forEach(id => {
+                if (PLANETS[id].type !== 'terrestrial') wrongLog.s3.push(`${PLANETS[id].name}(誤放類地)`);
+            });
+            s3Assign.jovian.forEach(id => {
+                if (PLANETS[id].type !== 'jovian') wrongLog.s3.push(`${PLANETS[id].name}(誤放類木)`);
+            });
             state.completed.s3 = true;
             updateHeaderStats();
             renderStage3();
@@ -991,13 +1000,14 @@ s3Assign.jovian.forEach(id => {
                     <button onclick="switchTab(4)" class="px-5 py-2.5 rounded-xl font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all">查看總結成績單 ➜</button>
                 </div>`;
             }
-fb.classList.remove('hidden');
+            fb.classList.remove('hidden');
         }
+
         function resetStage3() {
             s3Assign = { terrestrial: [], jovian: [] };
             s3SelectedId = null;
             s3Checked = false;
-wrongLog.s3 = [];
+            wrongLog.s3 = [];
             state.scores.s3 = 0;
             state.completed.s3 = false;
             document.getElementById('s3-feedback').classList.add('hidden');
@@ -1053,82 +1063,82 @@ wrongLog.s3 = [];
         }
 
         function resetAllQuizzes() {
-    resetStage1();
-    resetStage2();
-    resetStage3();
-    switchTab(1);
-    document.getElementById('start-group-input').value = '';
-    document.getElementById('group-name').value = '';
-    document.getElementById('welcome-modal').classList.remove('hidden');
-}
-
-// ==================== 串接 Google 試算表後端與排行榜 ====================
-async function submitToSheet() {
-    if (!GAS_URL || GAS_URL.includes('貼上你的')) {
-        alert('⚠️ 請先在程式碼中填入你的 Google Apps Script 網址（GAS_URL）！');
-        return;
-    }
-    const groupName = document.getElementById('group-name').value;
-    const totalScore = state.scores.s1 + state.scores.s2 + state.scores.s3;
-    const wrongText = [
-        wrongLog.s1.length ? `關卡1：${wrongLog.s1.join('、')}` : '關卡1：全對',
-        wrongLog.s2.length ? `關卡2：${wrongLog.s2.join('、')}` : '關卡2：全對',
-        wrongLog.s3.length ? `關卡3：${wrongLog.s3.join('、')}` : '關卡3：全對'
-    ].join(' ｜ ');
-
-    const btn = document.getElementById('submit-btn');
-    btn.disabled = true;
-    btn.textContent = '⏳ 傳送中...';
-
-    try {
-        await fetch(GAS_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                groupName,
-                totalScore,
-                s1Score: state.scores.s1,
-                s2Score: state.scores.s2,
-                s3Score: state.scores.s3,
-                wrongDetails: wrongText
-            })
-        });
-        alert(`✅ ${groupName} 成績已送出！老師後端已收到作答紀錄。`);
-        setTimeout(loadLeaderboard, 800);
-    } catch (err) {
-        alert('❌ 傳送失敗，請確認網路連線或 GAS_URL 是否正確。');
-    } finally {
-        btn.disabled = false;
-        btn.textContent = '📤 送出小組成績上排行榜';
-    }
-}
-
-async function loadLeaderboard() {
-    const listEl = document.getElementById('leaderboard-list');
-    if (!GAS_URL || GAS_URL.includes('貼上你的')) {
-        listEl.innerHTML = '<div class="text-amber-300">⚠️ 尚未設定 GAS_URL，目前為單機模式。</div>';
-        return;
-    }
-    listEl.innerHTML = '<div class="text-cyan-300">⏳ 載入排行榜中...</div>';
-    try {
-        const res = await fetch(GAS_URL);
-        const data = await res.json();
-        if (!data.length) {
-            listEl.innerHTML = '目前還沒有小組送出成績喔！';
-            return;
+            resetStage1();
+            resetStage2();
+            resetStage3();
+            switchTab(1);
+            document.getElementById('start-group-input').value = '';
+            document.getElementById('group-name').value = '';
+            document.getElementById('welcome-modal').classList.remove('hidden');
         }
-        data.sort((a, b) => b.totalScore - a.totalScore);
-        listEl.innerHTML = data.map((row, i) => `
-            <div class="flex justify-between items-center bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-3">
-                <span class="font-bold text-white">#${i + 1} ${row.groupName}</span>
-                <span class="font-black text-amber-300 text-lg tabular-nums">${row.totalScore} 分</span>
-            </div>
-        `).join('');
-    } catch (err) {
-        listEl.innerHTML = '<div class="text-rose-400">❌ 讀取排行榜失敗，請確認 Apps Script 已部署為「所有人」可存取。</div>';
-    }
-}
+
+        // ==================== 串接 Google 試算表後端與排行榜 ====================
+        async function submitToSheet() {
+            if (!GAS_URL || GAS_URL.includes('貼上你的')) {
+                alert('⚠️ 請先在程式碼中填入你的 Google Apps Script 網址（GAS_URL）！');
+                return;
+            }
+            const groupName = document.getElementById('group-name').value;
+            const totalScore = state.scores.s1 + state.scores.s2 + state.scores.s3;
+            const wrongText = [
+                wrongLog.s1.length ? `關卡1：${wrongLog.s1.join('、')}` : '關卡1：全對',
+                wrongLog.s2.length ? `關卡2：${wrongLog.s2.join('、')}` : '關卡2：全對',
+                wrongLog.s3.length ? `關卡3：${wrongLog.s3.join('、')}` : '關卡3：全對'
+            ].join(' ｜ ');
+
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.textContent = '⏳ 傳送中...';
+
+            try {
+                await fetch(GAS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        groupName,
+                        totalScore,
+                        s1Score: state.scores.s1,
+                        s2Score: state.scores.s2,
+                        s3Score: state.scores.s3,
+                        wrongDetails: wrongText
+                    })
+                });
+                alert(`✅ ${groupName} 成績已送出！老師後端已收到作答紀錄。`);
+                setTimeout(loadLeaderboard, 800);
+            } catch (err) {
+                alert('❌ 傳送失敗，請確認網路連線或 GAS_URL 是否正確。');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📤 送出小組成績上排行榜';
+            }
+        }
+
+        async function loadLeaderboard() {
+            const listEl = document.getElementById('leaderboard-list');
+            if (!GAS_URL || GAS_URL.includes('貼上你的')) {
+                listEl.innerHTML = '<div class="text-amber-300">⚠️ 尚未設定 GAS_URL，目前為單機模式。</div>';
+                return;
+            }
+            listEl.innerHTML = '<div class="text-cyan-300">⏳ 載入排行榜中...</div>';
+            try {
+                const res = await fetch(GAS_URL);
+                const data = await res.json();
+                if (!data.length) {
+                    listEl.innerHTML = '目前還沒有小組送出成績喔！';
+                    return;
+                }
+                data.sort((a, b) => b.totalScore - a.totalScore);
+                listEl.innerHTML = data.map((row, i) => `
+                    <div class="flex justify-between items-center bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-3">
+                        <span class="font-bold text-white">#${i + 1} ${row.groupName}</span>
+                        <span class="font-black text-amber-300 text-lg tabular-nums">${row.totalScore} 分</span>
+                    </div>
+                `).join('');
+            } catch (err) {
+                listEl.innerHTML = '<div class="text-rose-400">❌ 讀取排行榜失敗，請確認 Apps Script 已部署為「所有人」可存取。</div>';
+            }
+        }
 
         // ==================== 初始化 ====================
         window.onload = function() {
